@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI-Powered Household Sustainability Assistant</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9, #e0f2f1);
+            min-height: 100vh;
+            padding: 35px 18px;
+            color: #263b2d;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .hero {
+            text-align: center;
+            padding: 35px 20px;
+            background: linear-gradient(135deg, #176b3a, #31965b);
+            border-radius: 22px;
+            color: white;
+            box-shadow: 0 12px 30px rgba(25, 100, 55, 0.18);
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e3f4e8;
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 18px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Card */
+
+        .main-card {
+            background: white;
+            margin-top: 28px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .section-heading {
+            font-size: 21px;
+            color: #216b3c;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #758078;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #344b3a;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f7faf7;
+            border: 1.5px solid #d7e8d9;
+            border-radius: 12px;
+            padding: 5px 15px;
+            transition: 0.3s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #299451;
+            box-shadow: 0 0 0 4px rgba(41,148,81,0.08);
+        }
+
+        .input-icon {
+            font-size: 21px;
+            margin-right: 10px;
+        }
+
+        input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 15px 5px;
+            font-size: 16px;
+            color: #344b3a;
+        }
+
+        input::placeholder {
+            color: #a1aea3;
+        }
+
+        /* Button */
+
+        .analyze-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #218747, #36a45e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(35,139,69,0.2);
+        }
+
+        .analyze-btn:hover {
+            background: linear-gradient(135deg, #176b36, #25894a);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(35,139,69,0.25);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* Information Cards */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .feature-card {
+            background: #f5faf5;
+            padding: 18px 12px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #e4eee5;
+        }
+
+        .feature-card .feature-icon {
+            font-size: 26px;
+            margin-bottom: 9px;
+        }
+
+        .feature-card h3 {
+            font-size: 14px;
+            color: #347348;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: #7b887e;
+            line-height: 1.5;
+        }
+
+        /* Error Message */
+
+        .message {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #fff5e8;
+            border-left: 5px solid #e5a33b;
+            color: #80591e;
+            line-height: 1.7;
+        }
+
+        /* Result */
+
+        .result-section {
+            margin-top: 30px;
+            background: #f7fbf7;
+            border: 1px solid #d8ead9;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .result-header {
+            background: #e5f3e7;
+            padding: 20px 24px;
+            border-bottom: 1px solid #d8ead9;
+        }
+
+        .result-header h2 {
+            color: #216b3c;
+            font-size: 21px;
+        }
+
+        .result-header p {
+            color: #718176;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .result-content {
+            padding: 25px;
+            color: #35483a;
+            font-size: 15px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #819087;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #398252;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+
+            body {
+                padding: 18px 12px;
+            }
+
+            .hero {
+                padding: 30px 18px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .main-card {
+                padding: 22px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+
+    <header class="hero">
+
+        <div class="hero-icon">🌿</div>
+
+        <h1>AI-Powered Household<br>Sustainability Assistant</h1>
+
+        <p>
+            Discover sustainable household product alternatives.
+            Explore materials, environmental benefits, limitations,
+            durability and responsible product choices.
+        </p>
+
+        <div class="badge">
+            🌍 SMARTER CHOICES · GREENER LIVING
+        </div>
+
+    </header>
+
+
+    <!-- MAIN INPUT SECTION -->
+
+    <main class="main-card">
+
+        <h2 class="section-heading">
+            🔍 Explore Household Products
+        </h2>
+
+        <p class="description">
+            Enter a household product to discover possible alternatives
+            and evaluate their sustainability using available research evidence.
+        </p>
+
+
+        <form method="POST" id="analysisForm">
+
+            <label for="product">
+                Enter a Household Product
+            </label>
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">🏡</span>
+
+                <input
+                    type="text"
+                    id="product"
+                    name="product"
+                    placeholder="Example: Plastic dish scrubber"
+                    value="{{ user_query | default('', true) }}"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit" class="analyze-btn" id="analyzeButton">
+
+                🌱 Analyze Sustainability
+
+            </button>
+
+        </form>
+
+
+        <!-- FEATURE CARDS -->
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">♻️</div>
+
+                <h3>Alternative Discovery</h3>
+
+                <p>
+                    Discover possible household product alternatives.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔎</div>
+
+                <h3>Web Research</h3>
+
+                <p>
+                    Explore information from available trusted sources.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🌎</div>
+
+                <h3>Sustainability Analysis</h3>
+
+                <p>
+                    Compare benefits, limitations and lifecycle factors.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+        <div class="message">
+
+            <strong>⚠️ Notice</strong>
+
+            <p>{{ error }}</p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- RESULT SECTION -->
+
+        {% if result %}
+
+        <section class="result-section">
+
+            <div class="result-header">
+
+                <h2>📊 Sustainability Analysis Result</h2>
+
+                <p>
+                    Product: {{ user_query }}
+                </p>
+
+            </div>
+
+            <div class="result-content">
+                {{ result }}
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>AI-Powered Household Sustainability Assistant</strong>
+        </p>
+
+        <p>
+            Encouraging informed decisions for a more sustainable household. 🌍
+        </p>
+
+        <p>
+            Sustainability depends on the complete product lifecycle,
+            not just the material used.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- LOADING BUTTON EFFECT -->
+
+<script>
+
+    document.getElementById("analysisForm").addEventListener("submit", function() {
+
+        const button = document.getElementById("analyzeButton");
+
+        button.innerHTML = "⏳ Analyzing Product...";
+
+        button.disabled = true;
+
+    });
+
+</script>
+
+
+</body>
+</html>
