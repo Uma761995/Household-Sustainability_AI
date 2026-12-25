@@ -1,0 +1,10 @@
+flask
+pandas
+python-dotenv
+tavily-python
+google-genai
+langchain
+langchain-openai
+langgraph
+scikit-learn
+gunicorn
