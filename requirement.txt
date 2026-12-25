@@ -1,8 +1,10 @@
 flask
 pandas
-scikit-learn
 python-dotenv
+tavily-python
+google-genai
 langchain
 langchain-openai
 langgraph
-tavily-python
+scikit-learn
+gunicorn
